@@ -62,12 +62,45 @@ abstract class sfDatabaseSessionStorage extends sfSessionStorage
     }
 
     // use this object as the session handler
-    session_set_save_handler(array($this, 'sessionOpen'),
-                             array($this, 'sessionClose'),
-                             array($this, 'sessionRead'),
-                             array($this, 'sessionWrite'),
-                             array($this, 'sessionDestroy'),
-                             array($this, 'sessionGC'));
+    session_set_save_handler(new class($this) implements SessionHandlerInterface
+    {
+      private $storage;
+
+      public function __construct(sfDatabaseSessionStorage $storage)
+      {
+        $this->storage = $storage;
+      }
+
+      public function open(string $path, string $name): bool
+      {
+        return (bool) $this->storage->sessionOpen($path, $name);
+      }
+
+      public function close(): bool
+      {
+        return (bool) $this->storage->sessionClose();
+      }
+
+      public function read(string $id): string|false
+      {
+        return $this->storage->sessionRead($id);
+      }
+
+      public function write(string $id, string $data): bool
+      {
+        return (bool) $this->storage->sessionWrite($id, $data);
+      }
+
+      public function destroy(string $id): bool
+      {
+        return (bool) $this->storage->sessionDestroy($id);
+      }
+
+      public function gc(int $max_lifetime): int|false
+      {
+        return $this->storage->sessionGC($max_lifetime) ? 0 : false;
+      }
+    }, false);
 
     // start our session
     session_start();
