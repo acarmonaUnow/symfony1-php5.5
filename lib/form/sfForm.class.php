@@ -522,7 +522,7 @@ class sfForm implements ArrayAccess, Iterator, Countable
    *
    * @param sfValidatorBase $validator A validator to be merged
    */
-  public function mergePreValidator(sfValidatorBase $validator = null)
+  public function mergePreValidator(?sfValidatorBase $validator = null)
   {
     if (null === $validator)
     {
@@ -547,7 +547,7 @@ class sfForm implements ArrayAccess, Iterator, Countable
    *
    * @param sfValidatorBase $validator A validator to be merged
    */
-  public function mergePostValidator(sfValidatorBase $validator = null)
+  public function mergePostValidator(?sfValidatorBase $validator = null)
   {
     if (null === $validator)
     {
