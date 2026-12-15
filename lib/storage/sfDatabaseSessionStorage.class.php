@@ -100,7 +100,7 @@ abstract class sfDatabaseSessionStorage extends sfSessionStorage
       {
         return $this->storage->sessionGC($max_lifetime) ? 0 : false;
       }
-    }, false);
+    }, true);
 
     // start our session
     session_start();
